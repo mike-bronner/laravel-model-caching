@@ -1,0 +1,15 @@
+name: Board issues
+
+on:
+  issues:
+    types: [opened, reopened, transferred]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  board:
+    if: github.repository_owner == 'mike-bronner' && vars.BOARD_ISSUES != 'off'
+    uses: mike-bronner/.github/.github/workflows/board-issues.yml@main
+    secrets:
+      BUILD_APP_KEY: ${{ secrets.BUILD_APP_KEY }}
